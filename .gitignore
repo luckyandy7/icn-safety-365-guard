@@ -1,0 +1,10 @@
+node_modules/
+dist/
+release/
+artifacts/
+
+.DS_Store
+server.log
+*.log
+.env
+.env.*

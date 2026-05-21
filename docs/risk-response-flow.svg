@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">복합위험 산정 및 대응 순서도</title>
+  <desc id="desc">출입 위험과 작업조건 위험을 계산한 뒤 복합위험, 심각도, 담당 조직, 권고 조치를 산출하는 순서도</desc>
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="0.58" stop-color="#102032"/>
+      <stop offset="1" stop-color="#241914"/>
+    </linearGradient>
+    <linearGradient id="hot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fecaca"/>
+      <stop offset="1" stop-color="#fb923c"/>
+    </linearGradient>
+    <linearGradient id="cool" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#bfdbfe"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <filter id="shadow2" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+    <marker id="arrow2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#bfdbfe"/>
+    </marker>
+    <style>
+      .label { font-family: "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif; fill: #e5edf7; }
+      .heading { font-size: 35px; font-weight: 800; }
+      .card-title { font-size: 23px; font-weight: 800; }
+      .body { font-size: 17px; fill: #bfccda; }
+      .chip { font-size: 15px; letter-spacing: 1.5px; fill: #9ee7d7; }
+      .score { font-size: 30px; font-weight: 900; }
+      .arrow { stroke: #bfdbfe; stroke-width: 3; fill: none; marker-end: url(#arrow2); }
+      .thin { stroke: #546a85; stroke-width: 2; fill: none; stroke-dasharray: 7 7; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="760" rx="32" fill="url(#bg2)"/>
+  <circle cx="1050" cy="120" r="240" fill="#f97316" opacity="0.1"/>
+  <circle cx="150" cy="680" r="260" fill="#38bdf8" opacity="0.1"/>
+
+  <text x="60" y="70" class="label chip">RISK SCORING FLOW</text>
+  <text x="60" y="112" class="label heading">복합위험 산정 및 대응 순서도</text>
+  <text x="60" y="148" class="label body">점수 계산 이후 담당 조직과 SLA까지 바로 연결하는 운영형 의사결정 흐름입니다.</text>
+
+  <g filter="url(#shadow2)">
+    <rect x="70" y="230" width="270" height="150" rx="20" fill="#111c2b" stroke="#33506a"/>
+    <text x="100" y="273" class="label card-title">출입 맥락 입력</text>
+    <text x="100" y="310" class="label body">구역 민감도</text>
+    <text x="100" y="337" class="label body">근무표·배정 구역 일치</text>
+    <text x="100" y="364" class="label body">반복 출입·체류·허가</text>
+  </g>
+
+  <g filter="url(#shadow2)">
+    <rect x="70" y="455" width="270" height="165" rx="20" fill="#111c2b" stroke="#33506a"/>
+    <text x="100" y="498" class="label card-title">작업조건 입력</text>
+    <text x="100" y="535" class="label body">초과근무·야간근무</text>
+    <text x="100" y="562" class="label body">휴게·반복작업·작업량</text>
+    <text x="100" y="589" class="label body">환경·2인 1조·near-miss</text>
+  </g>
+
+  <g filter="url(#shadow2)">
+    <rect x="420" y="215" width="250" height="135" rx="20" fill="#132236" stroke="#4f6f93"/>
+    <text x="450" y="258" class="label card-title">Access Risk</text>
+    <text x="450" y="302" class="label score" fill="#bfdbfe">0-100</text>
+    <rect x="450" y="318" width="150" height="10" rx="5" fill="url(#cool)"/>
+  </g>
+
+  <g filter="url(#shadow2)">
+    <rect x="420" y="480" width="250" height="135" rx="20" fill="#132236" stroke="#4f6f93"/>
+    <text x="450" y="523" class="label card-title">Workload Risk</text>
+    <text x="450" y="567" class="label score" fill="#bfdbfe">0-100</text>
+    <rect x="450" y="583" width="150" height="10" rx="5" fill="url(#cool)"/>
+  </g>
+
+  <g filter="url(#shadow2)">
+    <rect x="750" y="320" width="250" height="170" rx="22" fill="#211b1b" stroke="#fb923c"/>
+    <text x="780" y="363" class="label card-title">Composite Risk</text>
+    <text x="780" y="402" class="label body">Access 42%</text>
+    <text x="780" y="429" class="label body">Workload 36%</text>
+    <text x="780" y="456" class="label body">구역·near-miss·잔여위험</text>
+    <rect x="780" y="472" width="165" height="10" rx="5" fill="url(#hot)"/>
+  </g>
+
+  <g filter="url(#shadow2)">
+    <polygon points="875,560 1025,640 875,720 725,640" fill="#121b29" stroke="#7dd3fc" stroke-width="2"/>
+    <text x="799" y="628" class="label card-title">심각도 분기</text>
+    <text x="800" y="660" class="label body">40 · 60 · 80 기준</text>
+  </g>
+
+  <g filter="url(#shadow2)">
+    <rect x="1050" y="252" width="95" height="64" rx="16" fill="#10251e" stroke="#22c55e"/>
+    <text x="1069" y="291" class="label body">관심</text>
+
+    <rect x="1050" y="338" width="95" height="64" rx="16" fill="#28270f" stroke="#eab308"/>
+    <text x="1069" y="377" class="label body">주의</text>
+
+    <rect x="1050" y="424" width="95" height="64" rx="16" fill="#2b2114" stroke="#f97316"/>
+    <text x="1069" y="463" class="label body">경고</text>
+
+    <rect x="1050" y="510" width="95" height="64" rx="16" fill="#2a1218" stroke="#fb7185"/>
+    <text x="1069" y="549" class="label body">긴급</text>
+  </g>
+
+  <g filter="url(#shadow2)">
+    <rect x="410" y="650" width="260" height="70" rx="18" fill="#111c27" stroke="#33506a"/>
+    <text x="439" y="693" class="label card-title">담당·SLA·권고 조치</text>
+  </g>
+
+  <path d="M340 305 C375 305 385 283 420 283" class="arrow"/>
+  <path d="M340 538 C375 538 385 548 420 548" class="arrow"/>
+  <path d="M670 283 C725 283 735 360 750 380" class="arrow"/>
+  <path d="M670 548 C725 548 735 450 750 430" class="arrow"/>
+  <path d="M875 490 L875 560" class="arrow"/>
+  <path d="M1000 640 C1030 640 1032 284 1050 284" class="thin"/>
+  <path d="M1000 640 C1033 640 1032 370 1050 370" class="thin"/>
+  <path d="M1000 640 C1035 640 1032 456 1050 456" class="thin"/>
+  <path d="M1000 640 C1038 640 1032 542 1050 542" class="thin"/>
+  <path d="M725 640 C700 672 690 685 670 685" class="arrow"/>
+
+  <text x="60" y="700" class="label body">결과는 경보 큐, 우선 구역, 플레이북, 시뮬레이터 화면에서 같은 기준으로 표시됩니다.</text>
+</svg>
